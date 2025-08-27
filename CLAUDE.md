@@ -6,3 +6,7 @@ If you work on a specific GitHub issue, and you need to open a Pull Request, hav
 #[issue number]
 ```
 as the first line of the PR body to refer the issue properly.
+
+Keep PR + issue descriptions, commit messages short, only summarize what was done, do not explain the whole stuff again in human-readable form.
+
+Never link / mention / refer a private repository when working on a public repository. Check the repository visibility in those cases.
