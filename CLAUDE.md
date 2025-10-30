@@ -10,3 +10,24 @@ as the first line of the PR body to refer the issue properly.
 Keep PR + issue descriptions, commit messages short, only summarize what was done, do not explain the whole stuff again in human-readable form.
 
 Never link / mention / refer a private repository when working on a public repository. Check the repository visibility in those cases.
+
+## Code Comments
+
+Only add comments where they provide value beyond what the code itself expresses. Developers can read code - don't just repeat what the next line does in a comment.
+
+Focus comments on explaining:
+- **Why** decisions were made (business logic, edge cases, workarounds)
+- **Context** that isn't obvious from the code (references to issues, external requirements)
+- **Trade-offs** and alternatives considered
+- **Non-obvious implications** or side effects
+
+Avoid comments that simply restate the code:
+```php
+// Bad: repeats what the code says
+// Set status to 0.
+$entity->set('status', 0);
+
+// Good: explains why
+// Block user instead of deleting to prevent data loss from accidental SF deletions.
+$entity->set('status', 0);
+```
