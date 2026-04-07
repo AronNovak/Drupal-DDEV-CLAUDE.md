@@ -31,3 +31,14 @@ $entity->set('status', 0);
 // Block user instead of deleting to prevent data loss from accidental SF deletions.
 $entity->set('status', 0);
 ```
+
+# GitHub issue images
+
+GitHub user-attachment image URLs redirect to S3 with signed URLs.
+Sending an Authorization header to S3 causes a 403 conflict.
+Use a two-step download: first get the redirect URL with auth, then fetch from S3 without auth:
+```bash
+S3_URL=$(curl -s -H "Authorization: Bearer $(gh auth token)" -o /dev/null -w '%{redirect_url}' "<GITHUB_ASSET_URL>")
+curl -sL -o /tmp/img.png "$S3_URL"
+```
+If that fails, skip image analysis and ask the user to paste screenshots directly.
