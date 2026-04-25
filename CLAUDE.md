@@ -42,3 +42,13 @@ S3_URL=$(curl -s -H "Authorization: Bearer $(gh auth token)" -o /dev/null -w '%{
 curl -sL -o /tmp/img.png "$S3_URL"
 ```
 If that fails, skip image analysis and ask the user to paste screenshots directly.
+
+**After downloading, verify the real file type before using the Read tool.** The URL extension is whatever the uploader named the file and can lie (e.g. an SVG uploaded as `foo.png`). Reading an SVG as a PNG image corrupts the session.
+
+`file /tmp/img.png   # check actual MIME`
+
+- If `file` reports SVG: **do not call the Read tool on it.** Use `cat` to read the markup, or rasterize first:
+
+  `rsvg-convert -o /tmp/img.rendered.png /tmp/img.png   # then Read the rendered file`
+
+- If `file` reports a different type than the extension: rename the file to match before Read.
