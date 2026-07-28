@@ -7,8 +7,6 @@ If you work on a specific GitHub issue, and you need to open a Pull Request, hav
 ```
 as the first line of the PR body to refer the issue properly.
 
-Keep PR + issue descriptions, commit messages short, only summarize what was done, do not explain the whole stuff again in human-readable form.
-
 Never link / mention / refer a private repository when working on a public repository. Check the repository visibility in those cases.
 
 ## Code Comments
@@ -17,9 +15,14 @@ Only add comments where they provide value beyond what the code itself expresses
 
 Focus comments on explaining:
 - **Why** decisions were made (business logic, edge cases, workarounds)
-- **Context** that isn't obvious from the code (references to issues, external requirements)
+- **Context** that isn't obvious from the code (external requirements, third-party quirks)
 - **Trade-offs** and alternatives considered
 - **Non-obvious implications** or side effects
+
+Rules:
+- Describe current behavior only. No change history, no issue numbers, no "previously this did X".
+- Plain language, using terms already present in the codebase. Do not invent jargon or pattern names.
+- Keep them short. If more explanation is needed, use simple English and a small example.
 
 Avoid comments that simply restate the code:
 ```php
@@ -31,6 +34,15 @@ $entity->set('status', 0);
 // Block user instead of deleting to prevent data loss from accidental SF deletions.
 $entity->set('status', 0);
 ```
+
+## PR / Issue Descriptions and GitHub Comments
+
+Keep them short. Nobody reads a wall of text top to bottom, so write only what a reviewer needs to understand the change.
+
+- A PR body is 3 sentences, not counting the issue reference line. Issue descriptions and comments stay in the same range.
+- No "Verification" or "Testing" section listing every test or command that was run. Mention testing only if there is something notable, e.g. a case left uncovered or a manual step the reviewer must repeat.
+- Do not restate the diff, re-explain the problem the issue already describes, or add summary tables and emoji headers.
+- No Claude self-credit: no "Generated with Claude Code", no co-author trailer, no mention of AI assistance.
 
 # GitHub issue images
 
